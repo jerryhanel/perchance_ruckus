@@ -191,6 +191,23 @@
       display: block;
     }
 
+    /* Ruckus's mouth: a line that follows the reply audio. Move it up or down with top. */
+    #mouthCanvas {
+      position: absolute;
+      left: 0;
+      top: 80%;
+      width: 100%;
+      height: 40px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Bored, sleepy, sleep and wake-up clips: no mouth line. */
+    .faceVideo.inactive #mouthCanvas {
+      display: none;
+    }
+
 
     /* Chat Container */
     .chatContainer {

@@ -1,0 +1,1074 @@
+[
+  {
+    "title": "Charlie and the Chocolate Factory",
+    "type": "Movie",
+    "notes": "The one with Johnny Depp.",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Elf",
+    "type": "Comedy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Ender's Game",
+    "type": "Sci-fi",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Galaxy Quest",
+    "type": "Sci-Fi",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Hancock",
+    "type": "Super-hero",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Honor Among Thieves",
+    "type": "Fantasy",
+    "notes": "A D&D Movie",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Howl's Moving Castle",
+    "type": "Anime",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Inception",
+    "type": "Sci-fi / Action",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Jack Ryan: Shadow Recruit",
+    "type": "Action",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Jumanji",
+    "type": "Comedy / Action",
+    "notes": "the old-school one with Robin Williams.",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Knives Out",
+    "type": "Mystery / Comedy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Lord of the Rings: Fellowship of the Ring",
+    "type": "Fantasy",
+    "notes": "This is the first of three.",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Megamind",
+    "type": "Animated",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Men In Black: International",
+    "type": "Sci-fi",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Monty Python and the Holy Grail",
+    "type": "Comedy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Mrs. Doubtfire",
+    "type": "Comedy / Drama",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Planet of the Apes",
+    "type": "Sci-fi / Action",
+    "notes": "This is the latest remake, not the old 70's original.",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Ready Player One",
+    "type": "Sci-fi",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Serenity",
+    "type": "Sci-fi",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Sherlock Holmes (1)",
+    "type": "Movie",
+    "notes": "The one with Robert Downey Jr. (RDJ)",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Sherlock Holmes (2)",
+    "type": "Movie",
+    "notes": "The one with Robert Downey Jr. (RDJ)",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Spirited Away",
+    "type": "Anime",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Hitman's Bodyguard",
+    "type": "Action",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Magnificent Seven",
+    "type": "Western",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Martian",
+    "type": "Sci-fi",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Princess Bride",
+    "type": "Comedy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Secret of NIMH",
+    "type": "Animated",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Sixth Sense",
+    "type": "Thriller",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Tomb Raider",
+    "type": "Action",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Hunger Games",
+    "type": "Fantasy / Action",
+    "notes": "HG:1",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Hunger Games: Catching Fire",
+    "type": "Fantasy / Action",
+    "notes": "HG:2",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Hunger Games: Mocking Jay Part 1",
+    "type": "Fantasy / Action",
+    "notes": "HG:3",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Hunger Games: Mocking Jay Part 2",
+    "type": "Fantasy / Action",
+    "notes": "HG:4 (final)",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Mission: Impossible",
+    "type": "Action",
+    "notes": "M:I:1",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Mission: Impossible 2",
+    "type": "Action",
+    "notes": "M:I:2",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Mission: Impossible 3",
+    "type": "Action",
+    "notes": "M:I:3",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Mission: Impossible: Ghost Protocol",
+    "type": "Action",
+    "notes": "M:I:4",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Mission: Impossible: Rogue Nation",
+    "type": "Action",
+    "notes": "M:I:5",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Mission: Impossible: Fallout",
+    "type": "Action",
+    "notes": "M:I:6",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Narnia: The Lion, The Witch and The Wardrobe",
+    "type": "Fantasy",
+    "notes": "Narnia 1",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Narnia: Prince Caspian",
+    "type": "Fantasy",
+    "notes": "Narnia 2",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Narnia: Voyage of the Dawn Treader",
+    "type": "Fantasy",
+    "notes": "Narnia 3",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Pirates of the Caribbean: Curse of the Black Pearl",
+    "type": "Fantasy",
+    "notes": "PoC 1",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Pirates of the Caribbean: At World's End",
+    "type": "Fantasy",
+    "notes": "PoC 3",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Pirates of the Caribbean: On Stranger Tides",
+    "type": "Fantasy",
+    "notes": "PoC 4",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Pirates of the Caribbean: Dead Men Tell No Tales",
+    "type": "Fantasy",
+    "notes": "PoC 5",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Star Wars: A New Hope",
+    "type": "Fantasy / Sci-fi",
+    "notes": "Star Wars 1",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Star Wars: The Empire Strikes Back",
+    "type": "Fantasy / Sci-fi",
+    "notes": "Star Wars 2",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Star Wars: Return of the Jedi",
+    "type": "Fantasy / Sci-fi",
+    "notes": "Star Wars 3",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Star Wars: The Force Awakens",
+    "type": "Fantasy / Sci-fi",
+    "notes": "Star Wars 7",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Star Wars: The Last Jedi",
+    "type": "Fantasy / Sci-fi",
+    "notes": "Star Wars 8",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Star Wars: The Rise of Skywalker",
+    "type": "Fantasy / Sci-fi",
+    "notes": "Star Wars 9",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Star Wars: Rogue One",
+    "type": "Fantasy / Sci-fi",
+    "notes": "In the Star Wars Universe",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Star Wars: Solo",
+    "type": "Fantasy / Sci-fi",
+    "notes": "In the Star Wars Universe",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Batman: Gotham by Gaslight",
+    "type": "Super Hero / Animated",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "All-Star Superman",
+    "type": "Super Hero / Animated",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Batman: The Killing Joke",
+    "type": "Super Hero / Animated",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Batman vs. TMNT",
+    "type": "Super Hero / Animated",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Justice League Dark",
+    "type": "Super Hero / Animated",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Justice League vs. Teen Titans",
+    "type": "Super Hero / Animated",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Suicide Squad: Hell to Pay",
+    "type": "Super Hero / Animated",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Death of Superman",
+    "type": "Super Hero / Animated",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Wonder Woman (DC Animation)",
+    "type": "Super Hero / Animated",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Aquaman 1",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Batman Begins",
+    "type": "Super Hero / Action",
+    "notes": "Christopher Nolan, movie 1",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Batman: The Dark Knight",
+    "type": "Super Hero / Action",
+    "notes": "Christopher Nolan, movie 2",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Batman: The Dark Knight Rises",
+    "type": "Super Hero / Action",
+    "notes": "Christopher Nolan, movie 3",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Batman v Superman: Dawn of Justice",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Black Adam",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Justice League",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Man of Steel",
+    "type": "Super Hero / Action",
+    "notes": "Superman",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Shazam!",
+    "type": "Super Hero / Action",
+    "notes": "The first Shazam movie",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Suicide Squad",
+    "type": "Super Hero / Action",
+    "notes": "Suicide Squad 1",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Wonder Woman",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Ant-Man and the Wasp",
+    "type": "Super Hero / Action",
+    "notes": "Ant-Man movie 2",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Ant-Man: Quantumania",
+    "type": "Super Hero / Action",
+    "notes": "Ant-Man movie 3",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Avengers",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Avengers: Age of Ultron",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Black Panther",
+    "type": "Super Hero / Action",
+    "notes": "The first Black Panther movie. There is a second.",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Captain America: The First Avenger",
+    "type": "Super Hero / Action",
+    "notes": "Captain America 1",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Captain America: The Winter Soldier",
+    "type": "Super Hero / Action",
+    "notes": "Captain America 2",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Captain America: Civil War",
+    "type": "Super Hero / Action",
+    "notes": "Captain America 3",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Deadpool",
+    "type": "Super Hero / Action",
+    "notes": "Deadpool 1",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Deadpool 2",
+    "type": "Super Hero / Action",
+    "notes": "Deadpool 2",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Deadpool & Wolverine",
+    "type": "Super Hero / Action",
+    "notes": "Deadpool 3",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Doctor Strange",
+    "type": "Super Hero / Action",
+    "notes": "Doctor Strange 1",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Doctor Strange: Multiverse of Madness",
+    "type": "Super Hero / Action",
+    "notes": "Doctor Strange 2",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Guardians of the Galaxy Vol. 1",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Guardians of the Galaxy Vol. 2",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Guardians of the Galaxy Vol. 3",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Iron Man",
+    "type": "Super Hero / Action",
+    "notes": "Iron Man 1",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Iron Man 2",
+    "type": "Super Hero / Action",
+    "notes": "Iron Man 2",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Iron Man 3",
+    "type": "Super Hero / Action",
+    "notes": "Iron Man 3",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "LOGAN",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Amazing Spider-Man 1",
+    "type": "Super Hero / Action",
+    "notes": "Toby MacGuire",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Amazing Spider-Man 2",
+    "type": "Super Hero / Action",
+    "notes": "Toby MacGuire",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Amazing Spider-Man 3",
+    "type": "Super Hero / Action",
+    "notes": "Toby MacGuire",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Spider-Man: Homecoming",
+    "type": "Super Hero / Action",
+    "notes": "Tom Holland",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Spider-Man: Far From Home",
+    "type": "Super Hero / Action",
+    "notes": "Tom Holland",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Spider-Man: No Way Home",
+    "type": "Super Hero / Action",
+    "notes": "Tom Holland",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "THOR",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Thor: Ragnarok",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Thor: The Dark World",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Venom",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Spider-Man: Into the Spiderverse",
+    "type": "Super Hero / Animated",
+    "notes": "Spiderverse 1",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Spider-Man: Across the Spiderverse",
+    "type": "Super Hero / Animated",
+    "notes": "Spiderverse 2",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Ant-Man",
+    "type": "Super Hero / Action",
+    "notes": "Ant-Man movie 1",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Avengers: Infinity War",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Avengers: Endgame",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Black Widow",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Captain Marvel",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "The Marvels",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "Marvel",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Birds of Prey",
+    "type": "Super Hero / Action",
+    "notes": "",
+    "franchise": "DC",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Jumanji: Welcome to the Jungle",
+    "type": "Comedy / Action",
+    "notes": "The Dwayne Johnson remake (2017)",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Ice Age",
+    "type": "Animated / Comedy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Finding Nemo",
+    "type": "Animated / Comedy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Big Hero 6",
+    "type": "Animated / Action",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Penguins of Madagascar",
+    "type": "Animated / Comedy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Despicable Me 2",
+    "type": "Animated / Comedy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Despicable Me 3",
+    "type": "Animated / Comedy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Cars",
+    "type": "Animated / Comedy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Bolt",
+    "type": "Animated / Comedy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "How to Train Your Dragon",
+    "type": "Animated / Fantasy",
+    "notes": "Movie 1",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "How to Train Your Dragon 2",
+    "type": "Animated / Fantasy",
+    "notes": "Movie 2",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Dragons: Riders of Berk",
+    "type": "Animated / Fantasy",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Transformers",
+    "type": "Sci-fi / Action",
+    "notes": "Transformers 1",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Transformers: Revenge of the Fallen",
+    "type": "Sci-fi / Action",
+    "notes": "Transformers 2",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Transformers: Dark of the Moon",
+    "type": "Sci-fi / Action",
+    "notes": "Transformers 3",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Transformers: Age of Extinction",
+    "type": "Sci-fi / Action",
+    "notes": "Transformers 4",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Transformers: The Last Knight",
+    "type": "Sci-fi / Action",
+    "notes": "Transformers 5",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Bumblebee",
+    "type": "Sci-fi / Action",
+    "notes": "Transformers spin-off",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Downton Abbey",
+    "type": "Drama",
+    "notes": "The motion picture",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Downton Abbey: A New Era",
+    "type": "Drama",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Downton Abbey: The Grand Finale",
+    "type": "Drama",
+    "notes": "",
+    "franchise": "General",
+    "rating": null,
+    "dateAdded": "2026-06-22"
+  }
+]
