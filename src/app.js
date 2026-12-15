@@ -8,6 +8,7 @@ import {
   testJumpToSleepMode, testJumpToNormalMode
 } from './face.js';
 import { stopSpeaking } from './speech.js';
+import { initMouth } from './mouth.js';
 import { sendMessage, stopAIProcessing } from './ai.js';
 import {
   switchThread, createNewThread, deleteCurrentThread,
@@ -48,6 +49,7 @@ async function initApp() {
   await loadSavedTheme();
   await loadThreads();
   setupEventListeners();
+  initMouth();
   await setFaceEmotion('normal');
 
   preloadAllVideos().catch(err => console.error('Video preload failed:', err));

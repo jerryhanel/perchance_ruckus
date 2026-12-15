@@ -7,6 +7,7 @@ export const state = {
   lastActivityTime: Date.now(),
   currentInactivityMode: null,
   isPlayingInactivityVideo: false,
+  isWakingUp: false,
   nextInactivityVideoTimeout: null,
   lastInterimMessageId: null,
   lastInterimMessageText: null,

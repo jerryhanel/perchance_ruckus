@@ -97,7 +97,8 @@ export async function setFaceEmotion(emotionName, intensity = null) {
       video.currentTime = 0;
       video.loop = true;
       video.muted = true;
-      faceVideo.classList.add('playing');
+      faceVideo.classList.add('playing'); faceVideo.classList.remove('inactive');
+      state.isWakingUp = false;   // a normal clip is showing, so Ruckus is awake and the mouth may show
       await video.play().catch(err => console.error('Video play error:', err));
     } else {
       faceVideo.classList.remove('playing');
@@ -149,6 +150,7 @@ export function testJumpToNormalMode() {
 
 export function resetInactivityTimer() {
   state.lastActivityTime = Date.now();
+  state.isWakingUp = false;
 
   if (state.nextInactivityVideoTimeout) {
     clearTimeout(state.nextInactivityVideoTimeout);
@@ -204,6 +206,7 @@ async function playWakeUp() {
   state.currentInactivityMode = null;
   state.isPlayingInactivityVideo = false;
   await setFaceEmotion('normal');
+  state.isWakingUp = true;   // the mouth stays hidden until the wake-up video ends (or a normal clip replaces it)
 
   try {
     const blob = await getVideoBlob('wake-up.mp4');
@@ -223,13 +226,16 @@ async function playWakeUp() {
       video.currentTime = 0;
       video.loop = false;
       video.muted = true;
-      faceVideo.classList.add('playing');
+      faceVideo.classList.add('playing'); faceVideo.classList.add('inactive');
 
       video.onended = () => {
+        faceVideo.classList.remove('inactive');   // awake again: the mouth comes back
         resetInactivityTimer();
       };
 
       await video.play().catch(err => console.error('Wake-up video play error:', err));
+    } else {
+      state.isWakingUp = false;   // no wake-up clip available: do not leave the mouth hidden
     }
   } catch (error) {
     console.error('Error playing wake-up video:', error);
@@ -261,7 +267,7 @@ async function playBoredMode() {
       video.currentTime = 0;
       video.loop = false;
       video.muted = true;
-      faceVideo.classList.add('playing');
+      faceVideo.classList.add('playing'); faceVideo.classList.add('inactive');
 
       video.onended = () => {
         if (state.currentInactivityMode === 'bored') {
@@ -299,7 +305,7 @@ async function playBoredConversation() {
       video.currentTime = 0;
       video.loop = false;
       video.muted = true;
-      faceVideo.classList.add('playing');
+      faceVideo.classList.add('playing'); faceVideo.classList.add('inactive');
 
       video.onended = () => {
         if (state.currentInactivityMode === 'bored') {
@@ -337,7 +343,7 @@ async function playSleepyMode() {
       video.currentTime = 0;
       video.loop = false;
       video.muted = true;
-      faceVideo.classList.add('playing');
+      faceVideo.classList.add('playing'); faceVideo.classList.add('inactive');
 
       video.onended = () => {
         if (state.currentInactivityMode === 'sleepy') {
@@ -375,7 +381,7 @@ async function playSleepyVideoThenConversation() {
       video.currentTime = 0;
       video.loop = false;
       video.muted = true;
-      faceVideo.classList.add('playing');
+      faceVideo.classList.add('playing'); faceVideo.classList.add('inactive');
 
       video.onended = () => {
         if (state.currentInactivityMode === 'sleepy') {
@@ -413,7 +419,7 @@ async function playSleepyConversation() {
       video.currentTime = 0;
       video.loop = false;
       video.muted = true;
-      faceVideo.classList.add('playing');
+      faceVideo.classList.add('playing'); faceVideo.classList.add('inactive');
 
       video.onended = () => {
         if (state.currentInactivityMode === 'sleepy') {
@@ -461,7 +467,7 @@ async function playFullSleepMode() {
         video.currentTime = 0;
         video.loop = false;
         video.muted = true;
-        faceVideo.classList.add('playing');
+        faceVideo.classList.add('playing'); faceVideo.classList.add('inactive');
 
         const advance = () => {
           video.ontimeupdate = null;
