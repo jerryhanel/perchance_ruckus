@@ -11,6 +11,7 @@ import {
 } from './ui.js';
 import { getSystemTimeContext, formatTimeGap } from './utils.js';
 import { processSlashCommand } from './commands.js';
+import { getTempPat } from './gist.js';
 import { executeWeatherToolLoop } from './tools/weather.js';
 import { executeMovieTvToolLoop } from './tools/movie-tv.js';
 import { executeOddsOrEvensToolLoop } from './tools/odds-or-evens.js';
@@ -101,7 +102,7 @@ User: ${userMessage}
 
 Analyze the user's message above and determine:
 1. WEATHER: Is the user asking about weather, temperature, rainfall, wind, or atmospheric conditions? (yes/no)
-2. ENTERTAINMENT: Is the user asking to view, search, or manage their movie list or TV show list? (yes/no)
+2. ENTERTAINMENT: Is the user asking to view, search, or manage their movie list or TV show list, or asking to forget/clear the temporary GitHub PAT? (yes/no)
 3. ODDS_OR_EVENS: Is the user asking you to play "odds or evens" to decide something (e.g. "odds or evens if X will happen")? (yes/no)
 4. ROLL_DICE: Is the user asking you to roll dice, e.g. "roll 3d20" or "roll a d6"? (yes/no)
 5. PICK_ONE: Is the user saying "Pick one!" (or similar) and listing options for you to randomly choose between? (yes/no)
@@ -163,45 +164,43 @@ RESPONSE:{"WEATHER":"yes/no","ENTERTAINMENT":"yes/no","ODDS_OR_EVENS":"yes/no","
     else if (lowerRaw.includes('low')) intensity = 'low';
   }
 
-  if (wantsEntertainment) {
+  // Tool-loop branches: flag the work so the robot bulb can pulse orange
+  // (see robot3d.js) for the duration of the loop, whatever tool it is.
+  const runToolBranch = async (executeToolLoop) => {
     await setFaceEmotion('researching', 'med');
     state.lastInterimMessageId = null;
     state.lastInterimMessageText = null;
-    const toolResult = await executeMovieTvToolLoop(userMessage, conversationContext);
-    return await finalizeToolLoopResult(toolResult, 'researching', 'med');
+    state.isToolLoopActive = true;
+    try {
+      const toolResult = await executeToolLoop(userMessage, conversationContext);
+      return await finalizeToolLoopResult(toolResult, 'researching', 'med');
+    } finally {
+      state.isToolLoopActive = false;
+    }
+  };
+
+  // If the bot just asked for the GitHub access password and no PAT is
+  // configured (Settings or temp), force the movie/TV tool loop so the
+  // user's reply is exchanged for a temp PAT in code (see movie-tv.js)
+  // instead of being handled as plain chat and lost.
+  const settingsForPatCheck = await db.misc.get('settings') || {};
+  if (!settingsForPatCheck.github_pat && !getTempPat()
+      && history.slice(-4).some((m) => m.role === 'ai' && /(password|access token)/i.test(m.text || ''))) {
+    wantsEntertainment = true;
   }
 
-  if (wantsOddsOrEvens) {
-    await setFaceEmotion('researching', 'med');
-    state.lastInterimMessageId = null;
-    state.lastInterimMessageText = null;
-    const toolResult = await executeOddsOrEvensToolLoop(userMessage, conversationContext);
-    return await finalizeToolLoopResult(toolResult, 'researching', 'med');
+  // An explicit "forget/clear the PAT" request must reach the tools so
+  // clear_tmp_pat can drop the session temp PAT (Settings PAT untouched).
+  if (/\b(forget|clear|remove|delete|discard)\b[^.]{0,40}\b(pat|password|token|access)\b/i.test(userMessage)
+      || /\b(pat|password|token)\b[^.]{0,30}\b(forget|clear|remove|delete|discard)\b/i.test(userMessage)) {
+    wantsEntertainment = true;
   }
 
-  if (wantsPickOne) {
-    await setFaceEmotion('researching', 'med');
-    state.lastInterimMessageId = null;
-    state.lastInterimMessageText = null;
-    const toolResult = await executePickOneToolLoop(userMessage, conversationContext);
-    return await finalizeToolLoopResult(toolResult, 'researching', 'med');
-  }
-
-  if (wantsRollDice) {
-    await setFaceEmotion('researching', 'med');
-    state.lastInterimMessageId = null;
-    state.lastInterimMessageText = null;
-    const toolResult = await executeRollDiceToolLoop(userMessage, conversationContext);
-    return await finalizeToolLoopResult(toolResult, 'researching', 'med');
-  }
-
-  if (wantsWeather) {
-    await setFaceEmotion('researching', 'med');
-    state.lastInterimMessageId = null;
-    state.lastInterimMessageText = null;
-    const toolResult = await executeWeatherToolLoop(userMessage, conversationContext);
-    return await finalizeToolLoopResult(toolResult, 'researching', 'med');
-  }
+  if (wantsEntertainment) return await runToolBranch(executeMovieTvToolLoop);
+  if (wantsOddsOrEvens) return await runToolBranch(executeOddsOrEvensToolLoop);
+  if (wantsPickOne) return await runToolBranch(executePickOneToolLoop);
+  if (wantsRollDice) return await runToolBranch(executeRollDiceToolLoop);
+  if (wantsWeather) return await runToolBranch(executeWeatherToolLoop);
 
   await setFaceEmotion(emotion, intensity);
 
@@ -381,6 +380,7 @@ export async function sendMessage() {
     setFaceEmotion('normal');
   } finally {
     state.isWaitingForResponse = false;
+    state.isToolLoopActive = false;
     dom.sendBtn.disabled = false;
     state.activeSignals = null;
     state.activeStreamObj = null;

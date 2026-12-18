@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { db } from '../db.js';
-import { addInterimMessage } from '../ui.js';
+import { addInterimMessage, withToolToasts } from '../ui.js';
 import { getSystemTimeContext, getUserLocation, fetchWeather, decodeWeatherCode } from '../utils.js';
 
 export async function executeWeatherToolLoop(userMessage, conversationContext) {
@@ -60,7 +60,7 @@ export async function executeWeatherToolLoop(userMessage, conversationContext) {
     const announceSettings = await db.misc.get('settings') || {};
     const result = await toolLoop.runToolLoop({
       instruction: `You are a weather assistant. ${getSystemTimeContext()}\n\nIMPORTANT: Weather data is ONLY available for the user's current location in Nova Scotia, Canada. You CANNOT look up weather for other cities or regions. If the user asks about weather somewhere else, politely explain that you can only provide weather for Nova Scotia.\n\n${historyBlock}User Query: ${userMessage}`,
-      tools,
+      tools: withToolToasts(tools),
       maxRounds: 5,
       onRespond: addInterimMessage,
       forceInitialRespond: announceSettings.announce_tool_use !== false,

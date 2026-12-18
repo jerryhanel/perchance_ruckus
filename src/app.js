@@ -11,7 +11,7 @@ import { stopSpeaking } from './speech.js';
 import { initMouth } from './mouth.js';
 import { sendMessage, stopAIProcessing } from './ai.js';
 import {
-  switchThread, createNewThread, deleteCurrentThread,
+  manageThreads, createNewThread, deleteCurrentThread,
   backupThread, restoreThread
 } from './threads.js';
 
@@ -27,7 +27,7 @@ function setupEventListeners() {
   document.getElementById('stopSpeakingBtn').addEventListener('click', stopSpeaking);
   document.getElementById('stopProcessingBtn').addEventListener('click', stopAIProcessing);
   dom.settingsBtn.addEventListener('click', showSettings);
-  dom.switchThreadBtn.addEventListener('click', switchThread);
+  dom.manageThreadsBtn.addEventListener('click', manageThreads);
   dom.newThreadBtn.addEventListener('click', createNewThread);
   dom.deleteThreadBtn.addEventListener('click', deleteCurrentThread);
   dom.backupThreadBtn.addEventListener('click', backupThread);
@@ -50,18 +50,27 @@ async function initApp() {
   await loadThreads();
   setupEventListeners();
   initMouth();
+  // The 3D body loads on its own (dynamic import): if the CDN or the parts are unavailable the flat face panel simply stays.
+  import('./robot3d.js').then((m) => m.initRobot3D()).catch((e) => { document.body.classList.add('flatFaceFallback'); console.warn('3D body unavailable:', e); });
   await setFaceEmotion('normal');
 
   preloadAllVideos().catch(err => console.error('Video preload failed:', err));
 
   const settings = await db.misc.get('settings') || {};
+  let restoredThread = false;
   if (settings.lastThreadUuid) {
     const threadExists = await db.threads.get(settings.lastThreadUuid);
     if (threadExists) {
       state.currentThreadUuid = settings.lastThreadUuid;
       dom.threadSelect.value = settings.lastThreadUuid;
       await loadMessages(settings.lastThreadUuid);
+      restoredThread = true;
     }
+  }
+  if (!restoredThread) {
+    // First-time visitor / nothing saved yet: show the hype-man pitch right
+    // away instead of a blank chat pane (ephemeral — no DB write).
+    await loadMessages(null);
   }
 
   let m = root.createAppMain();
