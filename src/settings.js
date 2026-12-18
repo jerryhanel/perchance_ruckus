@@ -20,8 +20,8 @@ export { loadSavedTheme, saveTheme };
 
 export async function showSettings() {
   let prompt2 = window.prompt2;
-  if (!prompt2 && window.root?.getPrompt2) {
-    prompt2 = window.root.getPrompt2();
+  if (!prompt2 && window.root?.createAppMain) {
+    prompt2 = window.root.createAppMain().getPrompt2();
     window.prompt2 = prompt2;
   }
 

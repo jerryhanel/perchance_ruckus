@@ -1,5 +1,5 @@
 import { db } from './db.js';
-import { readFromGist, writeToGist } from './gist.js';
+import { readFromGist, writeToGist, getTempPat } from './gist.js';
 
 export async function processSlashCommand(text) {
   if (!text.startsWith('/')) return null;
@@ -69,7 +69,7 @@ async function handleMovieAdd(params) {
   }
 
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     return { error: 'GitHub PAT not configured. Go to File > Settings.' };
@@ -121,7 +121,7 @@ async function handleMovieSearch(params) {
   }
 
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     return { error: 'GitHub PAT not configured. Go to File > Settings.' };
@@ -136,7 +136,7 @@ async function handleMovieSearch(params) {
     const movies = JSON.parse(existing);
 
     const results = movies.filter(m => {
-      if (titleQuery && !m.title.toLowerCase().includes(titleQuery)) return false;
+      if (titleQuery && !m.title.toLowerCase().includes(titleQuery) && !(m.franchise || '').toLowerCase().includes(titleQuery)) return false;
       if (typeQuery && !m.type.toLowerCase().includes(typeQuery)) return false;
       if (m.rating !== null) {
         if (minRating !== null && m.rating < minRating) return false;
@@ -174,7 +174,7 @@ async function handleMovieSearch(params) {
 
 async function handleMovieList() {
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     return { error: 'GitHub PAT not configured. Go to File > Settings.' };
@@ -241,7 +241,7 @@ async function handleMovieRate(params) {
   }
 
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     return { error: 'GitHub PAT not configured. Go to File > Settings.' };
@@ -280,7 +280,7 @@ async function handleMovieDelete(params) {
   }
 
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     return { error: 'GitHub PAT not configured. Go to File > Settings.' };
@@ -351,7 +351,7 @@ async function handleTVAdd(params) {
   }
 
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     return { error: 'GitHub PAT not configured. Go to File > Settings.' };
@@ -403,7 +403,7 @@ async function handleTVSearch(params) {
   }
 
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     return { error: 'GitHub PAT not configured. Go to File > Settings.' };
@@ -417,7 +417,7 @@ async function handleTVSearch(params) {
 
     const shows = JSON.parse(existing);
     const results = shows.filter(s => {
-      if (titleQuery && !s.title.toLowerCase().includes(titleQuery)) return false;
+      if (titleQuery && !s.title.toLowerCase().includes(titleQuery) && !(s.franchise || '').toLowerCase().includes(titleQuery)) return false;
       if (typeQuery && !s.type.toLowerCase().includes(typeQuery)) return false;
       if (s.rating !== null) {
         if (minRating !== null && s.rating < minRating) return false;
@@ -471,7 +471,7 @@ async function handleTVRate(params) {
   }
 
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     return { error: 'GitHub PAT not configured. Go to File > Settings.' };
@@ -510,7 +510,7 @@ async function handleTVDelete(params) {
   }
 
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     return { error: 'GitHub PAT not configured. Go to File > Settings.' };
@@ -540,7 +540,7 @@ async function handleTVDelete(params) {
 
 async function handleTVList() {
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     return { error: 'GitHub PAT not configured. Go to File > Settings.' };

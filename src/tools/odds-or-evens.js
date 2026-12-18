@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { db } from '../db.js';
-import { addInterimMessage } from '../ui.js';
+import { addInterimMessage, withToolToasts } from '../ui.js';
 import { getSystemTimeContext } from '../utils.js';
 
 export async function executeOddsOrEvensToolLoop(userMessage, conversationContext) {
@@ -21,7 +21,7 @@ export async function executeOddsOrEvensToolLoop(userMessage, conversationContex
     const announceSettings = await db.misc.get('settings') || {};
     const result = await toolLoop.runToolLoop({
       instruction: `${getSystemTimeContext()}\n\nThe user is playing "odds or evens" to decide something. Call flip_odds_or_evens exactly once to get the result, then reply in character: state "Odds!" or "Evens!" (matching the tool result) followed by a brief, natural in-character reaction to what that means for their question.\n\n${historyBlock}User: ${userMessage}`,
-      tools,
+      tools: withToolToasts(tools),
       maxRounds: 3,
       onRespond: addInterimMessage,
       forceInitialRespond: announceSettings.announce_tool_use !== false,

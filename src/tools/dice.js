@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { db } from '../db.js';
-import { addInterimMessage } from '../ui.js';
+import { addInterimMessage, withToolToasts } from '../ui.js';
 import { getSystemTimeContext } from '../utils.js';
 
 export async function executeRollDiceToolLoop(userMessage, conversationContext) {
@@ -27,7 +27,7 @@ export async function executeRollDiceToolLoop(userMessage, conversationContext) 
     const announceSettings = await db.misc.get('settings') || {};
     const result = await toolLoop.runToolLoop({
       instruction: `${getSystemTimeContext()}\n\nThe user wants dice rolled. Dice notation is NdM — N is the quantity (left of the "d"), M is the number of sides per die (right of the "d"), e.g. "3d20" means roll 3 twenty-sided dice. Parse the notation(s) from the user's message and call roll_dice with the matching quantity/sides for each one, then reply in character reporting the individual rolls and total(s).\n\n${historyBlock}User: ${userMessage}`,
-      tools,
+      tools: withToolToasts(tools),
       maxRounds: 5,
       onRespond: addInterimMessage,
       forceInitialRespond: announceSettings.announce_tool_use !== false,

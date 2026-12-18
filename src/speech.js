@@ -6,6 +6,8 @@ let edgeTtsAudio = null;
 let edgeTtsSpeaking = false;
 let edgeTtsAbort = null;
 
+export const isSpeaking = () => edgeTtsSpeaking;   // true while a reply is being read aloud (the 3D body reads this)
+
 export function updateStopSpeakingBtn() {
   const btn = document.getElementById('stopSpeakingBtn');
   if (!btn) return;

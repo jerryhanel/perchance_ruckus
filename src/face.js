@@ -68,6 +68,7 @@ export async function preloadAllVideos() {
 
 export async function setFaceEmotion(emotionName, intensity = null) {
   console.log(`📹 setFaceEmotion called: emotion=${emotionName}, intensity=${intensity}`);
+  state.emotionLevel = intensity === 'high' ? 1 : intensity === 'med' ? 0.65 : intensity === 'low' ? 0.35 : 0.3;   // drives how active the 3D arms are
   let fileName;
 
   if (emotionName === 'normal' || emotionName === 'thinking' || emotionName === 'waveform') {
@@ -126,22 +127,29 @@ function clearInactivityVideoState() {
   }
 }
 
-export function testJumpToBoredMode() {
+function jumpToInactivityMode(mode, playFn) {
   clearInactivityVideoState();
-  state.lastActivityTime = Date.now() - INACTIVITY_THRESHOLDS.bored - 1000;
+  state.lastActivityTime = Date.now() - INACTIVITY_THRESHOLDS[mode] - 1000;
   checkInactivity();
+  if (state.currentInactivityMode !== mode) {
+    // checkInactivity() no-ops when no thread is selected (its guard returns
+    // before setting the mode), which used to leave the cleared video frozen.
+    // Start the mode directly so the test jump always works.
+    state.currentInactivityMode = mode;
+    playFn();
+  }
+}
+
+export function testJumpToBoredMode() {
+  jumpToInactivityMode('bored', playBoredMode);
 }
 
 export function testJumpToSleepyMode() {
-  clearInactivityVideoState();
-  state.lastActivityTime = Date.now() - INACTIVITY_THRESHOLDS.sleepy - 1000;
-  checkInactivity();
+  jumpToInactivityMode('sleepy', playSleepyMode);
 }
 
 export function testJumpToSleepMode() {
-  clearInactivityVideoState();
-  state.lastActivityTime = Date.now() - INACTIVITY_THRESHOLDS.sleep - 1000;
-  checkInactivity();
+  jumpToInactivityMode('sleep', playFullSleepMode);
 }
 
 export function testJumpToNormalMode() {
@@ -275,7 +283,9 @@ async function playBoredMode() {
         }
       };
 
-      await video.play().catch(err => console.error('Bored video play error:', err));
+      await video.play().catch(err => { console.error('Bored video play error:', err); if (state.currentInactivityMode === 'bored') playBoredConversation(); });
+    } else {
+      playBoredConversation();   // no bored clip available: fall through to conversation clips instead of freezing on an empty video
     }
   } catch (error) {
     console.error('Error in bored mode:', error);
@@ -313,7 +323,9 @@ async function playBoredConversation() {
         }
       };
 
-      await video.play().catch(err => console.error('Conversation video play error:', err));
+      await video.play().catch(err => { console.error('Conversation video play error:', err); if (state.currentInactivityMode === 'bored') setFaceEmotion('normal'); });
+    } else {
+      setFaceEmotion('normal');   // no conversation clip available: looping normal clip beats a frozen frame
     }
   } catch (error) {
     console.error('Error in bored conversation:', error);

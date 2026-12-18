@@ -77,6 +77,15 @@ export async function attachMouth(audioEl) {
   }
 }
 
+// 0..1 loudness of the reply audio, or -1 when nothing is playing (the 3D body follows this).
+export function getVoiceLevel() {
+  if (!analyser || !level) return -1;
+  analyser.getByteTimeDomainData(level);
+  let sum = 0;
+  for (let i = 0; i < level.length; i++) { const v = (level[i] - 128) / 128; sum += v * v; }
+  return Math.min(1, Math.sqrt(sum / level.length) * 4);
+}
+
 // Back to a flat line.
 export function detachMouth() {
   analyser = null;

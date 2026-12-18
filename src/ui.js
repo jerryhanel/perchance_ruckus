@@ -3,6 +3,7 @@ import { state, dom } from './state.js';
 import { speakText, maybeAutoSpeak } from './speech.js';
 import { setFaceEmotion, resetInactivityTimer } from './face.js';
 import { getSystemTimeContext } from './utils.js';
+import { RUCKUS_GREETING } from './config.js';
 
 let _getAIResponseStream = null;
 
@@ -36,6 +37,55 @@ export async function addInterimMessage(text) {
   maybeAutoSpeak(text, 'normal', 'med');
 }
 
+// --- Tool-use toast -------------------------------------------------------
+// Flashes lower-right in the robot area whenever the bot calls a tool, so
+// users can see what Ruckus is doing. Lazily grabs (or creates) #toolToast
+// inside the face panel; each call replaces the text and resets the hide
+// timer, so a burst of tool calls keeps one toast updating in place.
+let toolToastEl = null;
+let toolToastTimer = null;
+
+function formatToolArgs(toolName, toolArgs) {
+  if (toolName === 'setup_github_pat') return ' — password';   // never show the password itself
+  if (!toolArgs || typeof toolArgs !== 'object' || Object.keys(toolArgs).length === 0) return '';
+  try { return ' ' + JSON.stringify(toolArgs); } catch (e) { return ''; }
+}
+
+export function showToolToast(toolName, toolArgs) {
+  try {
+    if (!toolToastEl) {
+      toolToastEl = document.getElementById('toolToast');
+      if (!toolToastEl) {
+        const host = document.getElementById('faceVideo');
+        if (!host) return;
+        toolToastEl = document.createElement('div');
+        toolToastEl.id = 'toolToast';
+        toolToastEl.className = 'toolToast';
+        host.appendChild(toolToastEl);
+      }
+    }
+    toolToastEl.textContent = '🛠 ' + toolName + formatToolArgs(toolName, toolArgs);
+    toolToastEl.classList.add('show');
+    clearTimeout(toolToastTimer);
+    toolToastTimer = setTimeout(() => { if (toolToastEl) toolToastEl.classList.remove('show'); }, 2600);
+  } catch (e) { /* toast is cosmetic — never break a tool call over it */ }
+}
+
+// Wrap a tools object so every tool fn flashes the toast before running.
+export function withToolToasts(tools) {
+  const wrapped = {};
+  for (const [name, tool] of Object.entries(tools || {})) {
+    wrapped[name] = {
+      ...tool,
+      fn: async (toolArgs) => {
+        showToolToast(name, toolArgs);
+        return tool.fn(toolArgs);
+      }
+    };
+  }
+  return wrapped;
+}
+
 export async function finalizeToolLoopResult(toolResult, emotion, intensity) {
   if (state.lastInterimMessageId) {
     const needsRerender = state.lastInterimMessageText !== toolResult;
@@ -59,15 +109,60 @@ export async function finalizeToolLoopResult(toolResult, emotion, intensity) {
   return { emotion, intensity, text: toolResult, alreadySaved: true };
 }
 
+// Shown whenever the chat pane would otherwise be blank (no thread selected
+// or thread with no messages). Pitches Jerry on arrival — no submit required.
+function renderBlankPitch() {
+  dom.chatHistory.textContent = '';
+  dom.chatHistory.classList.remove('empty');
+
+  const div = document.createElement('div');
+  div.className = 'message ai';
+
+  const bubbleDiv = document.createElement('div');
+  bubbleDiv.style.position = 'relative';
+  bubbleDiv.style.display = 'block';
+  bubbleDiv.style.width = '90%';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'messageBubble';
+  bubble.innerHTML = marked.parse(RUCKUS_GREETING);
+
+  const pitchBtn = document.createElement('button');
+  pitchBtn.className = 'messageEditBtn';
+  pitchBtn.style.marginTop = '0.5rem';
+  pitchBtn.textContent = 'Tell me about Jerry →';
+  pitchBtn.onclick = async () => {
+    pitchBtn.disabled = true;
+    const { createNewThread } = await import('./threads.js');
+    await createNewThread();
+    dom.messageInput.value = 'Tell me about Jerry';
+    const { sendMessage } = await import('./ai.js');
+    await sendMessage();
+  };
+
+  bubbleDiv.appendChild(bubble);
+  bubbleDiv.appendChild(pitchBtn);
+  div.appendChild(bubbleDiv);
+  dom.chatHistory.appendChild(div);
+  dom.chatHistory.scrollTop = dom.chatHistory.scrollHeight;
+}
+
 export async function loadMessages(threadUuid) {
   if (!threadUuid) {
-    dom.chatHistory.textContent = '';
-    dom.chatHistory.classList.add('empty');
+    // Blank arrival: pitch immediately instead of an empty pane.
+    // Ephemeral — nothing is written to the DB until the visitor engages.
+    renderBlankPitch();
     dom.resubmitContainer.innerHTML = '';
     return;
   }
 
   const messages = await db.messages.where('threadUuid').equals(threadUuid).toArray();
+  if (messages.length === 0) {
+    renderBlankPitch();
+    dom.resubmitContainer.innerHTML = '';
+    return;
+  }
+
   dom.chatHistory.textContent = '';
   dom.chatHistory.classList.remove('empty');
 
