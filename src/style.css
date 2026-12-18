@@ -187,8 +187,56 @@
       margin-bottom: 0.5rem;
     }
 
-    .faceVideo.playing video {
+    /* The flat video face only shows as a fallback if the 3D robot failed to load
+       (body.flatFaceFallback). Normally the robot area stays blank until the 3D
+       robot is ready (body.has3d) — no big flat head flashing on refresh. */
+    body.flatFaceFallback .faceVideo.playing video {
       display: block;
+    }
+
+    /* Ruckus's mouth: a line that follows the reply audio. Move it up or down with top. */
+    #mouthCanvas {
+      position: absolute;
+      left: 0;
+      top: 80%;
+      width: 100%;
+      height: 40px;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Bored, sleepy, sleep and wake-up clips: no mouth line. */
+    .faceVideo.inactive #mouthCanvas {
+      display: none;
+    }
+
+    /* Tool-use toast: flashes lower-right in the robot area whenever the bot calls a tool. */
+    .toolToast {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 10;
+      border-radius: 14px;
+      padding: 5px 10px;
+      background: rgba(10, 14, 20, 0.85);
+      color: #ffd9a0;
+      border: 1px solid rgba(255, 150, 50, 0.55);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: left;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toolToast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
 
@@ -229,6 +277,161 @@
       outline: none;
       border-color: var(--accent-primary);
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    /* Thread Manage Dialog */
+    .threadManageOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 999999;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1rem;
+    }
+
+    .threadManagePanel {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      width: 600px;
+      max-width: 100%;
+      max-height: calc(100% - 2rem);
+      margin-top: 5vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .threadManageHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .threadManageClose {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 0.25rem;
+    }
+
+    .threadManageList {
+      overflow-y: auto;
+      padding: 0.5rem;
+    }
+
+    .threadManageRow {
+      display: flex;
+      gap: 0.5rem;
+      align-items: stretch;
+      margin-bottom: 0.5rem;
+    }
+
+    .threadManageOpen {
+      flex: 1;
+      text-align: left;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font: inherit;
+    }
+
+    .threadManageOpen:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .threadManageName {
+      font-weight: 600;
+    }
+
+    .threadManageMeta {
+      font-size: 12px;
+      opacity: 0.75;
+    }
+
+    .threadManageDelete {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 0 0.6rem;
+      font-size: 16px;
+    }
+
+    .threadManageDelete:hover {
+      border-color: #e5534b;
+      color: #ff7b72;
+    }
+
+    .threadManageConfirm {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-tertiary);
+      border: 1px solid #e5534b;
+      border-radius: 4px;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .threadManageConfirmDelete {
+      background: #e5534b;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      margin-left: auto;
+      font: inherit;
+    }
+
+    .threadManageCancelDelete {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .threadManageNew {
+      margin: 0 0.5rem 0.5rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      cursor: pointer;
+      font: inherit;
+      flex-shrink: 0;
+    }
+
+    .threadManageNew:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .threadManageEmpty {
+      padding: 1rem;
+      text-align: center;
+      opacity: 0.8;
     }
 
     /* Chat History */
@@ -801,4 +1004,21 @@
 
     .movieTvBox-input::placeholder {
       color: var(--text-secondary);
+    }
+
+
+    /* Until the 3D robot is ready (or has failed, flatFaceFallback), keep the
+       whole robot area blank so nothing flashes before the robot appears. */
+    body:not(.has3d):not(.flatFaceFallback) .faceContainer { visibility: hidden; }
+
+    /* 3D body (src/robot3d.js). When it loads it adds body.has3d: the face panel becomes a tall panel holding the full-body robot,
+       and Ruckus's own face video and mouth line (still playing, still driven by face.js and mouth.js) feed his head screen. */
+    body.has3d .faceContainer { width: auto; height: 100%; max-height: 100%; aspect-ratio: 385 / 768; }
+    body.has3d .versionLabel { position: absolute; top: 0; left: 0; margin: 0; z-index: 2; }
+    body.has3d .faceVideo { width: 100%; height: 100%; max-width: none; background: transparent; border: none; border-radius: 0; padding: 0; cursor: grab; user-select: none; touch-action: pan-y; }
+    body.has3d .faceVideo:active { cursor: grabbing; }
+    body.has3d .faceVideo video { position: absolute; left: 0; top: 0; width: 4px; height: 4px; max-width: none; margin: 0; opacity: .01; pointer-events: none; display: block; }
+    body.has3d #mouthCanvas { opacity: 0; }
+    @media (max-width: 768px) {
+      body.has3d .faceContainer { width: auto; height: 36vh; max-height: 36vh; margin: 0 auto; }
     }

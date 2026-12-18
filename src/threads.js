@@ -2,80 +2,156 @@ import { db, generateUUID } from './db.js';
 import { state, dom } from './state.js';
 import { loadMessages, loadThreads } from './ui.js';
 import { resetInactivityTimer } from './face.js';
-import { readFromGist, writeToGist } from './gist.js';
+import { readFromGist, writeToGist, getTempPat } from './gist.js';
+import { RUCKUS_GREETING } from './config.js';
 
 function getPrompt2() {
   let prompt2 = window.prompt2;
-  if (!prompt2 && window.root?.getPrompt2) {
-    prompt2 = window.root.getPrompt2();
+  if (!prompt2 && window.root?.createAppMain) {
+    prompt2 = window.root.createAppMain().getPrompt2();
     window.prompt2 = prompt2;
   }
   return prompt2;
 }
 
-export async function switchThread() {
-  const prompt2 = getPrompt2();
-  if (!prompt2) {
-    console.error('Thread switcher not available.');
+async function openThread(uuid) {
+  state.currentThreadUuid = uuid;
+  dom.threadSelect.value = uuid;
+  await loadMessages(uuid);
+  const settings = await db.misc.get('settings') || {};
+  await db.misc.put({
+    key: 'settings',
+    ...settings,
+    lastThreadUuid: uuid
+  });
+  resetInactivityTimer();
+}
+
+async function deleteThreadByUuid(uuid) {
+  const wasCurrent = state.currentThreadUuid === uuid;
+  await db.messages.where('threadUuid').equals(uuid).delete();
+  await db.threads.delete(uuid);
+  const settings = await db.misc.get('settings') || {};
+  if (settings.lastThreadUuid === uuid) {
+    const { lastThreadUuid: _deletedUuid, ...restSettings } = settings;
+    await db.misc.put({ key: 'settings', ...restSettings });
+  }
+  if (wasCurrent) {
+    state.currentThreadUuid = null;
+  }
+  await loadThreads();
+  if (wasCurrent) {
+    dom.threadSelect.value = '';
+    await loadMessages(null);
+  }
+}
+
+export async function manageThreads() {
+  const threads = await db.threads.orderBy('lastActive').reverse().toArray();
+
+  const overlay = document.createElement('div');
+  overlay.className = 'threadManageOverlay';
+
+  const panel = document.createElement('div');
+  panel.className = 'threadManagePanel';
+
+  const header = document.createElement('div');
+  header.className = 'threadManageHeader';
+  header.textContent = 'Manage Threads';
+
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'threadManageClose';
+  closeBtn.textContent = '\u00d7';
+  closeBtn.title = 'Close';
+  header.appendChild(closeBtn);
+  panel.appendChild(header);
+
+  const listEl = document.createElement('div');
+  listEl.className = 'threadManageList';
+  panel.appendChild(listEl);
+  overlay.appendChild(panel);
+  document.body.appendChild(overlay);
+
+  const onKeyDown = (e) => { if (e.key === 'Escape') close(); };
+  const close = () => {
+    overlay.remove();
+    document.removeEventListener('keydown', onKeyDown, true);
+  };
+  document.addEventListener('keydown', onKeyDown, true);
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+
+  const newBtn = document.createElement('button');
+  newBtn.className = 'threadManageNew';
+  newBtn.textContent = '+ New Thread';
+  newBtn.addEventListener('click', async () => { close(); await createNewThread(); });
+  panel.appendChild(newBtn);
+
+  if (!threads.length) {
+    const empty = document.createElement('div');
+    empty.className = 'threadManageEmpty';
+    empty.textContent = 'No threads yet.';
+    listEl.appendChild(empty);
     return;
   }
 
-  const threads = await db.threads.orderBy('lastActive').reverse().toArray();
+  for (const thread of threads) {
+    const threadName = thread.name || 'Unnamed';
+    const row = document.createElement('div');
+    row.className = 'threadManageRow';
+    row.dataset.uuid = thread.uuid;
 
-  const threadSelect = document.createElement('select');
-  threadSelect.style.width = '100%';
-  threadSelect.style.padding = '0.5rem';
-  threadSelect.style.backgroundColor = 'var(--bg-tertiary)';
-  threadSelect.style.color = 'var(--text-primary)';
-  threadSelect.style.border = '1px solid var(--border-color)';
-  threadSelect.style.borderRadius = '4px';
-  threadSelect.style.fontSize = '14px';
+    const openBtn = document.createElement('button');
+    openBtn.className = 'threadManageOpen';
+    const nameEl = document.createElement('span');
+    nameEl.className = 'threadManageName';
+    nameEl.textContent = threadName;
+    const metaEl = document.createElement('span');
+    metaEl.className = 'threadManageMeta';
+    const msgCount = await db.messages.where('threadUuid').equals(thread.uuid).count();
+    const when = new Date(thread.lastActive || thread.createdAt || Date.now()).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+    metaEl.textContent = when + ' \u2022 ' + msgCount + (msgCount === 1 ? ' message' : ' messages') + (thread.uuid === state.currentThreadUuid ? ' \u2022 current' : '');
+    openBtn.appendChild(nameEl);
+    openBtn.appendChild(metaEl);
+    openBtn.addEventListener('click', async () => { close(); await openThread(thread.uuid); });
 
-  const blankOption = document.createElement('option');
-  blankOption.value = '';
-  blankOption.textContent = '+ New Thread';
-  threadSelect.appendChild(blankOption);
-
-  threads.forEach(thread => {
-    const option = document.createElement('option');
-    option.value = thread.uuid;
-    option.textContent = thread.name || 'Unnamed';
-    threadSelect.appendChild(option);
-  });
-
-  if (state.currentThreadUuid) {
-    threadSelect.value = state.currentThreadUuid;
-  }
-
-  const container = document.createElement('div');
-  container.style.textAlign = 'center';
-  container.appendChild(threadSelect);
-
-  const result = await prompt2({
-    message: {
-      type: 'none',
-      html: container
-    }
-  }, {
-    submitButtonText: 'Switch',
-    cancelButtonText: 'Cancel'
-  });
-
-  if (result) {
-    const selectedUuid = threadSelect.value;
-    if (selectedUuid === '') {
-      await createNewThread();
-    } else {
-      state.currentThreadUuid = selectedUuid;
-      await loadMessages(selectedUuid);
-      const settings = await db.misc.get('settings') || {};
-      await db.misc.put({
-        key: 'settings',
-        ...settings,
-        lastThreadUuid: selectedUuid
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'threadManageDelete';
+    deleteBtn.textContent = '\u{1F5D1}';
+    deleteBtn.title = 'Delete "' + threadName + '"';
+    deleteBtn.setAttribute('aria-label', deleteBtn.title);
+    deleteBtn.addEventListener('click', () => {
+      row.textContent = '';
+      const confirmWrap = document.createElement('div');
+      confirmWrap.className = 'threadManageConfirm';
+      const text = document.createElement('span');
+      text.textContent = 'Delete "' + threadName + '"? This cannot be undone.';
+      const yesBtn = document.createElement('button');
+      yesBtn.className = 'threadManageConfirmDelete';
+      yesBtn.textContent = 'Delete';
+      yesBtn.addEventListener('click', async () => {
+        await deleteThreadByUuid(thread.uuid);
+        row.remove();
+        if (!listEl.querySelector('.threadManageRow')) {
+          const empty = document.createElement('div');
+          empty.className = 'threadManageEmpty';
+          empty.textContent = 'No threads yet.';
+          listEl.appendChild(empty);
+        }
       });
-      resetInactivityTimer();
-    }
+      const noBtn = document.createElement('button');
+      noBtn.className = 'threadManageCancelDelete';
+      noBtn.textContent = 'Cancel';
+      noBtn.addEventListener('click', () => { close(); manageThreads(); });
+      confirmWrap.appendChild(text);
+      confirmWrap.appendChild(yesBtn);
+      confirmWrap.appendChild(noBtn);
+      row.appendChild(confirmWrap);
+    });
+
+    row.appendChild(openBtn);
+    row.appendChild(deleteBtn);
+    listEl.appendChild(row);
   }
 }
 
@@ -88,6 +164,13 @@ export async function createNewThread() {
     lastActive: Date.now()
   };
   await db.threads.add(thread);
+  await db.messages.add({
+    threadUuid,
+    role: 'ai',
+    text: RUCKUS_GREETING,
+    emotion: 'happy',
+    timestamp: Date.now()
+  });
   await loadThreads();
   state.currentThreadUuid = threadUuid;
   await loadMessages(threadUuid);
@@ -123,13 +206,7 @@ export async function deleteCurrentThread() {
 
   if (!result) return;
 
-  await db.messages.where('threadUuid').equals(state.currentThreadUuid).delete();
-  await db.threads.delete(state.currentThreadUuid);
-
-  state.currentThreadUuid = null;
-  await loadThreads();
-  dom.threadSelect.value = '';
-  await loadMessages(null);
+  await deleteThreadByUuid(state.currentThreadUuid);
 }
 
 export async function backupThread() {
@@ -145,7 +222,7 @@ export async function backupThread() {
   }
 
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     if (prompt2) {
@@ -192,7 +269,7 @@ export async function restoreThread() {
   const prompt2 = getPrompt2();
 
   const settings = await db.misc.get('settings') || {};
-  const pat = settings.github_pat;
+  const pat = settings.github_pat || getTempPat();
 
   if (!pat) {
     if (prompt2) {

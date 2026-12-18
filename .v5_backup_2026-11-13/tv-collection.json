@@ -1,0 +1,202 @@
+[
+  {
+    "title": "Andromeda",
+    "type": "Sci-fi",
+    "mostRecentSeason": "5 (final)",
+    "rating": 8,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "As Time Goes By",
+    "type": "British Sitcom",
+    "mostRecentSeason": "9 (final)",
+    "rating": 10,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Babylon 5",
+    "type": "Sci-fi",
+    "mostRecentSeason": "5 (final)",
+    "rating": 8,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Brooklyn nine-nine",
+    "type": "Comedy",
+    "mostRecentSeason": "7",
+    "rating": 10,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Castle",
+    "type": "",
+    "mostRecentSeason": "",
+    "rating": null,
+    "notes": "",
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Corner Gas",
+    "type": "Comedy",
+    "mostRecentSeason": "0",
+    "rating": 10,
+    "notes": "I've seen up to season 6 but I'd like to see them all again.",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Downton Abbey",
+    "type": "Drama",
+    "mostRecentSeason": "3 (final)",
+    "rating": 10,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Enterprise",
+    "type": "Sci-fi",
+    "mostRecentSeason": "3",
+    "rating": 10,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "EuREKA",
+    "type": "Sci-Fi",
+    "mostRecentSeason": "3",
+    "rating": null,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Firefly",
+    "type": "Sci-Fi / Western",
+    "mostRecentSeason": "1 (final)",
+    "rating": 10,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Fringe",
+    "type": "Sci-fi",
+    "mostRecentSeason": "5 (final)",
+    "rating": 9,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Longmire",
+    "type": "Western / Drama",
+    "mostRecentSeason": "6 (final)",
+    "rating": 10,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "MacGyver",
+    "type": "Drama",
+    "mostRecentSeason": "1,3,4",
+    "rating": 5,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Major Crimes",
+    "type": "Police Procedural / Drama",
+    "mostRecentSeason": "6 (final)",
+    "rating": 10,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Orville",
+    "type": "Sci-fi / Comedy",
+    "mostRecentSeason": "2",
+    "rating": 10,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Psych",
+    "type": "",
+    "mostRecentSeason": "",
+    "rating": null,
+    "notes": "",
+    "dateAdded": "2026-06-22"
+  },
+  {
+    "title": "Resident Alien",
+    "type": "Sci-fi",
+    "mostRecentSeason": "2",
+    "rating": 7,
+    "notes": "I liked 1 and 2, but by the end of 2, I was done with it.",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Sherlock",
+    "type": "British Drama",
+    "mostRecentSeason": "4",
+    "rating": 10,
+    "notes": "From the BBC",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Strange New Worlds",
+    "type": "Sci-fi",
+    "mostRecentSeason": "1",
+    "rating": 10,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Closer",
+    "type": "Police Procedural / Drama",
+    "mostRecentSeason": "7 (final)",
+    "rating": 10,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Expanse",
+    "type": "Sci-Fi",
+    "mostRecentSeason": "1,2",
+    "rating": 10,
+    "notes": "There are 6 seasons so far.",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "The Magicians",
+    "type": "Sci-fi/Fantasy",
+    "mostRecentSeason": "1",
+    "rating": 5,
+    "notes": "I'm still thinking about this one.",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Warehouse 13",
+    "type": "Sci-Fi",
+    "mostRecentSeason": "5 (final)",
+    "rating": 9,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "Wednesday",
+    "type": "Fantasy / Drama",
+    "mostRecentSeason": "1",
+    "rating": 10,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  },
+  {
+    "title": "White Collar",
+    "type": "Drama",
+    "mostRecentSeason": "1,2,3,5",
+    "rating": 9,
+    "notes": "",
+    "dateAdded": "2026-06-21"
+  }
+]

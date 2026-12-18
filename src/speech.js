@@ -1,9 +1,12 @@
 import { db } from './db.js';
 import { EDGE_TTS_URL, EMOTION_SPEECH_SETTINGS } from './config.js';
+import { attachMouth, detachMouth } from './mouth.js';
 
 let edgeTtsAudio = null;
 let edgeTtsSpeaking = false;
 let edgeTtsAbort = null;
+
+export const isSpeaking = () => edgeTtsSpeaking;   // true while a reply is being read aloud (the 3D body reads this)
 
 export function updateStopSpeakingBtn() {
   const btn = document.getElementById('stopSpeakingBtn');
@@ -21,6 +24,7 @@ export function stopSpeaking() {
     edgeTtsAudio.src = '';
     edgeTtsAudio = null;
   }
+  detachMouth();
   edgeTtsSpeaking = false;
   updateStopSpeakingBtn();
 }
@@ -84,24 +88,31 @@ export async function speakText(text, emotion, intensity) {
     if (controller.signal.aborted) return;
 
     const url = URL.createObjectURL(blob);
-    edgeTtsAudio = new Audio(url);
+    const audio = new Audio(url);
+    edgeTtsAudio = audio;
     edgeTtsSpeaking = true;
     updateStopSpeakingBtn();
 
-    edgeTtsAudio.onended = () => {
+    // Hook the mouth to this audio. If the browser will not allow it, the sound plays normally.
+    await attachMouth(audio);
+    if (controller.signal.aborted || edgeTtsAudio !== audio) return;
+
+    audio.onended = () => {
+      detachMouth();
       edgeTtsSpeaking = false;
       URL.revokeObjectURL(url);
       edgeTtsAudio = null;
       updateStopSpeakingBtn();
     };
-    edgeTtsAudio.onerror = () => {
+    audio.onerror = () => {
+      detachMouth();
       edgeTtsSpeaking = false;
       URL.revokeObjectURL(url);
       edgeTtsAudio = null;
       updateStopSpeakingBtn();
     };
 
-    edgeTtsAudio.play();
+    audio.play();
   } catch (err) {
     if (err.name === 'AbortError') return;
     console.error('Edge TTS fetch failed:', err);
